@@ -402,7 +402,7 @@ code, .mono { font-family: var(--mono); }
 .kontakt h2 { font-size: var(--h2); margin-bottom: var(--s-4); }
 .kontakt .gross { color: var(--hell-2); max-width: 34em; margin: 0 auto var(--s-6); }
 .kontakt .aktionen { justify-content: center; }
-.kontakt .mail { font-family: var(--mono); font-size: 1rem; color: var(--hell); }
+.kontakt .mail { font-family: var(--sans); font-weight: 500; font-size: 1rem; color: var(--hell); }
 .kontakt .agenturen { margin: var(--s-7) auto 0; max-width: 40em; font-size: var(--klein); color: var(--hell-2); }
 
 /* ------------------------------------------------------------
@@ -761,3 +761,36 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .ausserdem ul { gap: 8px; }
   .ausserdem li a, .ausserdem li span { white-space: normal; min-height: 36px; padding: 6px 12px; font-size: .875rem; line-height: 1.3; }
 }
+
+/* ------------------------------------------------------------
+   Einstieg zentriert, Fassung 4 (02.12.2026)
+   Nur Text, die Überschrift trägt. Das Porträt steht klein und rund
+   als Ansprechpartner unter den Knöpfen, nicht als großes Bild.
+   ------------------------------------------------------------ */
+.auftakt-in { display: block; text-align: center; }
+.auftakt h1 { font-size: clamp(2.3rem, 1rem + 4.6vw, 4.5rem); max-width: none; margin-left: auto; margin-right: auto; }
+.auftakt .gross { max-width: 34em; margin-left: auto; margin-right: auto; }
+.auftakt .aktionen { justify-content: center; }
+.ansprechpartner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--s-7);
+  padding: 8px 18px 8px 8px;
+  border-radius: 980px;
+  background: var(--grau);
+  text-align: left;
+}
+.ansprechpartner img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; }
+.ansprechpartner span { font-size: var(--klein); line-height: 1.35; color: var(--text-2); }
+.ansprechpartner b { display: block; font-weight: 600; color: var(--text); }
+
+/* Kurze Sätze unter Abschnittsköpfen dürfen breiter laufen und sollen
+   nicht mit einem einzelnen Wort in der letzten Zeile enden. */
+.gross { text-wrap: pretty; }
+.abschnitt-kopf.breit { max-width: none; }
+.abschnitt-kopf .eine-zeile { max-width: none; }
+
+/* Beispielbericht: breitere Spalte für Tabellen und Kennzahlen */
+.unter-hero.bericht > .wrap { max-width: calc(1040px + 2 * clamp(20px, 4vw, 40px)); }
+.seite.bericht .inhalt { max-width: 1040px; }
