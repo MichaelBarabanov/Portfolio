@@ -1,6 +1,7 @@
 /* Ablauf als Fluss: Beim Scrollen füllt sich die Linie, jeder Schritt wird
-   hell, sobald er die Bildmitte erreicht. Ohne Skript oder bei reduzierter
-   Bewegung bleiben alle Schritte vollständig sichtbar. */
+   hell, sobald er die Bildmitte erreicht. Beim Hochscrollen geht beides
+   wieder zurück. Ohne Skript oder bei reduzierter Bewegung bleiben alle
+   Schritte vollständig sichtbar. */
 (function () {
   var fluss = document.querySelector('.fluss');
   if (!fluss) return;
@@ -18,7 +19,7 @@
     var anteil = Math.max(0, Math.min(1, (mitte - r.top) / r.height));
     fluss.style.setProperty('--fortschritt', anteil.toFixed(3));
     schritte.forEach(function (s) {
-      if (s.getBoundingClientRect().top < mitte) s.classList.add('aktiv');
+      s.classList.toggle('aktiv', s.getBoundingClientRect().top < mitte);
     });
   }
   function planen() {
