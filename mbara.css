@@ -679,12 +679,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
   border-radius: var(--radius);
   text-decoration: none;
   color: inherit;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s ease;
 }
-.leistung:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(15,31,61,.35); }
-.leistung-bild { display: block; aspect-ratio: 16 / 9; background: var(--grau-2) center / cover no-repeat; }
+@media (hover: hover) and (pointer: fine) {
+  .leistung:hover, .leistung:focus-visible { position: relative; z-index: 1; transform: scale(1.025); box-shadow: 0 24px 48px -24px rgba(15,31,61,.45); }
+}
+.leistung-bild { display: block; aspect-ratio: 480 / 232; background: var(--grau-2) center / cover no-repeat; }
 .leistung-bild:empty:not([style]) { display: none; }
-.leistung-text { display: flex; flex-direction: column; gap: 6px; padding: clamp(22px, 2vw + 10px, 32px); }
+.leistung-bild svg { display: block; width: 100%; height: 100%; font-family: var(--sans); }
+.leistung-text { display: flex; flex-direction: column; gap: 4px; padding: 22px clamp(22px, 2vw + 10px, 32px) 24px; }
 .leistung-text b { font-size: var(--h3); font-weight: 600; letter-spacing: -0.015em; }
 .leistung-text span { color: var(--text-2); }
 .leistung-text::after { content: "Mehr erfahren"; margin-top: var(--s-2); font-weight: 600; font-size: .9375rem; text-decoration: underline; text-decoration-color: var(--linie); text-underline-offset: 4px; }
